@@ -1,0 +1,55 @@
+TRIPLE TREE CONNECT — WEBSITE HOSTING HANDOVER
+==================================================
+Website version: 19 December 2026, approved design revision
+Brand: Triple Tree Connect
+Tagline: One idea. Global connection.
+Contact: +91 80506 61844 | nithin@triple-tree.in
+
+1. HOSTING — WHAT TO UPLOAD
+Extract this ZIP. Open the website folder. Upload ALL the contents
+inside website (not just the index.html file) to the web root of your
+hosting account, keeping the original names and folder structure.
+The web root may be named public_html, www, htdocs, or similar.
+For drag-and-drop static website hosting, select the website folder
+itself as the publish directory. No npm installation, build command,
+database, or server framework is required for this static design.
+Use index.html as the default home document. Hosting should serve
+.htm/.html, .css, .js, .jpg and .png files and enable HTTPS.
+
+2. PREVIEW AND EDIT
+To preview offline, open website/index.html in Chrome, Safari or Edge.
+For changes, edit the relevant HTML page, styles.css, or app.js.
+Keep assets/ beside the HTML files. Do not rename image files
+without updating their references. The editable code is the source.
+
+3. FILES INCLUDED
+index.html      Home
+about.html      About, values and event experience journey
+events.html     Event formats, calendar, registration interest
+solutions.html  Conference services, business intelligence, AI and HR
+insights.html   Original insight articles
+contact.html    Office information and enquiry
+styles.css      Brand typography, colours, animation and responsive UI
+app.js          Navigation, filters, interactive services, form logic
+assets/         Logo and all locally packaged imagery
+
+4. DESIGN & QA
+Official brand mark, forest green #075437, arc gold #C89C44,
+white #FFFFFF, editorial serif and sans-serif system typography.
+Static homepage hero with restrained gold-line animation.
+Desktop preview and phone-width layouts were checked.
+All six pages had valid local asset references and no duplicate IDs.
+The imagery is conceptual, not a record of past company events.
+
+5. CURRENT FORM BEHAVIOUR
+Forms create an email draft addressed to nithin@triple-tree.in with
+a CC to the visitor. The visitor must send it in the email application.
+Preparing a draft is not automatic delivery or confirmed registration.
+No fees are collected. The Events page announces registration coming soon.
+
+6. AFTER UPLOAD
+Open your domain and test all six pages, mobile navigation, contact
+links and registration draft. Confirm the website's hosting uses HTTPS.
+Keep this ZIP outside the publicly served web directory as the master
+editable backup. It can be supplied to any developer or ChatGPT for
+future edits without rebuilding the site.
