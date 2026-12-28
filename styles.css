@@ -89,3 +89,36 @@ img[src$="contact-boardroom.jpg"] { filter:saturate(.84); }
 .service-feature-copy p:not(.eyebrow){font-size:16px;color:var(--muted);margin-bottom:0;line-height:1.65}
 @media(max-width:850px){.home-perspective-grid{gap:32px}.home-next-inner{align-items:flex-start;flex-direction:column;gap:25px}.home-next-actions{justify-content:flex-start}.service-feature-copy{padding:24px 28px}.home-pillars .pillar-content{min-height:0}.home-discover{padding:60px 0}}
 @media(max-width:590px){.home-perspective-grid,.service-feature{grid-template-columns:1fr}.home-globe{aspect-ratio:1.65}.home-perspective p:not(.eyebrow),.home-next p:not(.eyebrow){font-size:16px}.service-feature-visual{min-height:220px}.service-feature-copy{padding:25px 20px}.home-next-actions .btn{flex:1 1 auto}.home-discover{padding:54px 0}}
+
+.summit,.legal{display:grid;grid-template-columns:36% 1fr;gap:6%;padding-block:clamp(38px,6vw,86px);border-bottom:1px solid var(--line)}
+.summit-art{display:flex;flex-direction:column;justify-content:space-between;padding:32px;min-height:300px;background:linear-gradient(145deg,#052e24c9,#07543769,#031e15e6),url(assets/solution-event-tech.jpg) center/cover;color:white;font:italic clamp(48px,6vw,94px)/1 var(--serif);border-radius:18px}
+.summit-art small{font:600 13px var(--font);letter-spacing:3px;color:#ffe2a5}
+.summit h2{font:normal clamp(32px,3.6vw,56px)/1.07 var(--serif);margin:15px 0}
+.summit p:not(.eyebrow),.legal article p{color:var(--muted);margin:0 0 24px;line-height:1.8}
+.legalhead{background:linear-gradient(115deg,var(--dark),var(--forest));padding:70px 0;color:white}
+.legalhead h1{font:normal clamp(44px,6vw,84px)/1.1 var(--serif);color:white;margin:15px 0}
+.legal{grid-template-columns:26% 1fr;align-items:start}
+.legal aside{position:sticky;top:110px;background:var(--pale);border-radius:12px;padding:12px}
+.legal aside a,.subnav a{display:block;padding:12px 16px;border-radius:7px;color:var(--deep);font-weight:600}
+.legal aside a:hover,.subnav a:hover,.subnav a:focus{background:#e9f3ed}
+.legal aside a[aria-current]{background:var(--forest);color:white}
+.legal article{max-width:720px}
+.legal article h2{font:normal 32px/1.2 var(--serif);margin:32px 0 10px}
+.legal article h2:first-child{margin-top:0}
+.navgroup{position:relative;display:flex;align-items:center;font-size:14px;font-weight:600;color:#274a3d}
+.navgroup>.active{color:var(--forest);box-shadow:0 2px var(--gold)}
+.navgroup button{border:none;background:none;color:inherit;padding:9px 5px;cursor:pointer}
+.navgroup button:after{content:'';display:block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.navgroup button[aria-expanded=true]:after{transform:rotate(225deg)}
+.subnav{position:absolute;top:100%;right:-15px;background:white;border:1px solid var(--line);border-top:3px solid var(--gold);padding:9px;width:264px;border-radius:10px;box-shadow:0 14px 36px #04291e24;z-index:20}
+.subnav a{padding:10px 12px}
+@media(max-width:1100px){.navgroup{font-size:13px}}
+@media(max-width:850px){
+.site-header nav.open{max-height:calc(100dvh - 76px);overflow:auto}
+.navgroup{flex-wrap:wrap;font-size:16px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.navgroup>a{padding:12px 0}.navgroup button{padding:19px}
+.subnav{position:static;width:100%;box-shadow:none;background:var(--pale);font-size:14px;border:none}
+.summit,.legal{grid-template-columns:1fr;gap:24px}.legal aside{position:static}.summit-art{min-height:170px;padding:22px}}
+.letter{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.55;margin:22px 0}.confirmation{overflow-wrap:anywhere}#upcoming .btn{margin-top:22px}#upcoming h2,#upcoming p{color:white}
+@media(min-width:851px) and (max-width:1100px){.site-header nav{gap:clamp(5px,1vw,11px)}.navgroup button{padding-inline:4px}.site-header .nav-cta{padding:10px 12px;font-size:13px}.head-inner{gap:8px}.navgroup:first-of-type .subnav{left:0;right:auto}}
+@media(min-width:851px){.navgroup:first-of-type .subnav{left:0;right:auto}}

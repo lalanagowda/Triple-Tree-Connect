@@ -89,38 +89,43 @@ function closeModal(){if(modal.open)modal.close();}
 modal.addEventListener('close',()=>{document.body.style.overflow='';requestData=null;modalContent.innerHTML='';if(lastFocused&&document.contains(lastFocused))lastFocused.focus();});
 function showEvent(name){
  const event=eventFormats[name];if(!event)return;
- openModal(`<p class="eyebrow"><span></span> Event format</p><h2 id="modalTitle">${esc(name)}</h2><img src="assets/${event.image}" alt="Illustrative event setting" style="aspect-ratio:2.15;object-fit:cover;margin:15px 0 20px;border-radius:3px"><p>${esc(event.summary)}</p><h3 style="font-size:18px;color:#075437">Experience highlights</h3><ul>${event.items.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul><p class="form-note">This is an event format, not a confirmed scheduled event. Dates, venue, fees and capacity have not yet been published.</p><div class="modal-actions"><button class="btn btn-green" data-register="${esc(name)}">Register interest</button><button class="btn btn-outline" data-contact="Plan ${esc(name)}">Organise this format</button></div>`);
+ openModal(`<p class="eyebrow"><span></span> Event format</p><h2 id="modalTitle">${esc(name)}</h2><img src="assets/${event.image}" alt="Illustrative event setting" style="aspect-ratio:2.15;object-fit:cover;margin:15px 0 20px;border-radius:3px"><p>${esc(event.summary)}</p><h3 style="font-size:18px;color:#075437">Experience highlights</h3><ul>${event.items.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul><p class="form-note">This is an event format, not a confirmed scheduled event. Dates, venue, fees and capacity have not yet been published.</p><div class="modal-actions"><button class="btn btn-green" data-register="${esc(name)}">Ask about attending</button><button class="btn btn-outline" data-contact="Plan ${esc(name)}">Organise this format</button></div>`);
 }
 function showRegistration(preset=''){
  const options=Object.keys(eventFormats).map(n=>`<option ${n===preset?'selected':''}>${esc(n)}</option>`).join('');
- openModal(`<p class="eyebrow"><span></span> Delegate interest</p><h2 id="modalTitle">Connect with your next opportunity.</h2><p>Tell us which kind of event you're interested in. We'll prepare an enquiry addressed to our team, with a copy to your entered email. You must manually send it from your email app.</p>
- <form class="modal-form" id="registrationForm"><div class="field full"><label for="eventType">Event format</label><select id="eventType" name="event" required><option value="">Choose an event format</option>${options}<option>Other / recommend a programme</option></select></div><div class="field"><label for="fullName">Full name</label><input id="fullName" name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></div><div class="field"><label for="regEmail">Work email</label><input id="regEmail" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="name@company.com"></div><div class="field"><label for="company">Organisation</label><input id="company" name="company" autocomplete="organization" maxlength="120" placeholder="Company name"></div><div class="field"><label for="country">Country</label><input id="country" name="country" autocomplete="country-name" maxlength="80" placeholder="Country" required></div><div class="field full"><label for="role">Participation type</label><select id="role" name="role" required><option>Delegate</option><option>Speaker</option><option>Sponsor</option><option>Exhibitor</option></select></div><p class="form-note full">No fee is collected yet. This is an interest request, not a payment receipt or confirmed admission. Your draft stays in this browser until you choose to send it. There is no automatic acknowledgement yet.</p><button class="btn btn-green full" type="submit">Prepare my registration enquiry</button></form>`);
+ openModal(`<p class="eyebrow"><span></span> Event enquiry</p><h2 id="modalTitle">Connect with your next opportunity.</h2><p>Choose an event format and how you’d like to participate.</p>
+ <form class="modal-form" id="registrationForm"><div class="field full"><label for="eventType">Event format</label><select id="eventType" name="event" required><option value="">Choose an event format</option>${options}<option>Other / recommend a programme</option></select></div><div class="field"><label for="fullName">Full name</label><input id="fullName" name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></div><div class="field"><label for="regEmail">Work email</label><input id="regEmail" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="name@company.com"></div><div class="field"><label for="company">Organisation</label><input id="company" name="company" autocomplete="organization" maxlength="120" placeholder="Company name"></div><div class="field"><label for="country">Country</label><input id="country" name="country" autocomplete="country-name" maxlength="80" placeholder="Country" required></div><div class="field full"><label for="role">Participation type</label><select id="role" name="role" required><option>Delegate</option><option>Speaker</option><option>Sponsor</option><option>Exhibitor</option></select></div><p class="form-note full">This enquiry does not reserve a place.</p><button class="btn btn-green full" type="submit">Review enquiry</button></form>`);
 }
 function showContact(topic='Business enquiry'){
- openModal(`<p class="eyebrow"><span></span> Let's connect</p><h2 id="modalTitle">Tell us about your project.</h2><p>Share a few details to prepare an enquiry to nithin@triple-tree.in, with a copy to your entered email.</p><form class="modal-form" id="modalContactForm">
- <div class="field"><label for="modalConName">Full name</label><input id="modalConName" name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></div><div class="field"><label for="modalConEmail">Email</label><input id="modalConEmail" name="email" autocomplete="email" type="email" required placeholder="name@company.com"></div><div class="field full"><label for="modalConTopic">I'm interested in</label><input id="modalConTopic" name="topic" required maxlength="150" value="${esc(topic)}"></div><div class="field full"><label for="modalMessage">How can we help?</label><textarea id="modalMessage" name="message" required maxlength="1800" placeholder="Tell us about your goals, timeline or requirements"></textarea></div><p class="form-note full">Your information is not sent or stored by this website. Review the email draft and send it manually; an automatic acknowledgement is not yet active.</p><button class="btn btn-green full" type="submit">Prepare enquiry</button></form>`);
+ openModal(`<p class="eyebrow"><span></span> Let's connect</p><h2 id="modalTitle">Tell us about your project.</h2><p>Share a few details to prepare an enquiry to nithin@triple-tree.in, with a copy to you.</p><form class="modal-form" id="modalContactForm">
+ <div class="field"><label for="modalConName">Full name</label><input id="modalConName" name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></div><div class="field"><label for="modalConEmail">Email</label><input id="modalConEmail" name="email" autocomplete="email" type="email" required placeholder="name@company.com"></div><div class="field full"><label for="modalConTopic">I'm interested in</label><input id="modalConTopic" name="topic" required maxlength="150" value="${esc(topic)}"></div><div class="field full"><label for="modalMessage">How can we help?</label><textarea id="modalMessage" name="message" required maxlength="1800" placeholder="Tell us about your goals, timeline or requirements"></textarea></div><p class="form-note full">Review your message before sending it from your email app.</p><button class="btn btn-green full" type="submit">Review enquiry</button></form>`);
 }
-function showPrivacy(){
- openModal(`<p class="eyebrow"><span></span> Information</p><h2 id="modalTitle">Privacy notice</h2><div class="privacy-text"><p>This website is a business-information and enquiry interface. The current version has no payment collection, tracking analytics or online registration database.</p><h3>Enquiries</h3><p>Information you enter in a form stays in the current browser session while you prepare it. If you choose to send an email, your email provider handles that message and the recipient receives its contents.</p><h3>Payments</h3><p>Online payment collection is not active. A dedicated payment and registration policy will be required before paid registrations launch.</p><h3>Questions</h3><p>For information about handling enquiries, contact <a class="text-link" href="mailto:${email}">${email}</a>.</p></div>`);
-}
-function makeToken(){const bytes=new Uint8Array(4);crypto.getRandomValues(bytes);return 'TTC-INT-'+[...bytes].map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();}
+
+
+
+
 function buildMailto(data){
  const parts=['subject='+encodeURIComponent(data.subject),'body='+encodeURIComponent(data.body)];
  if(data.copyTo)parts.unshift('cc='+encodeURIComponent(data.copyTo));
  return 'mailto:'+email+'?'+parts.join('&');
 }
 function showConfirmation(kind,fields){
- const reg=kind==='registration';const token=reg?makeToken():null;
- let lines=reg?['Triple Tree Connect — event interest enquiry','Reference: '+token,'Event format: '+fields.event,'Name: '+fields.name,'Email: '+fields.email,'Organisation: '+(fields.company||'Not specified'),'Country: '+fields.country,'Participation: '+fields.role,'Status: Draft enquiry — registration and payment not confirmed.']:['Triple Tree Connect — business enquiry','Name: '+fields.name,'Email: '+fields.email,'Topic: '+fields.topic,'Message: '+fields.message];
- requestData={subject:reg?'Event interest: '+fields.event+' ('+token+')':'Business enquiry: '+fields.topic,body:lines.join('\n'),copyTo:fields.email,filename:reg?token+'.txt':'TTC-business-enquiry.txt'};
- openModal(`<p class="eyebrow"><span></span> Enquiry prepared</p><h2 id="modalTitle">${reg?'Your next step starts here.':'Your enquiry is ready.'}</h2><p>${reg?'Your interest request is prepared. Send it to our team for programme details and registration availability.':'Review your details and send your enquiry using your preferred email app.'}</p><div class="confirmation">${reg?'<p>Draft reference</p><div class="token">'+esc(token)+'</div><p><strong>Event:</strong> '+esc(fields.event)+'</p><p><strong>Participation:</strong> '+esc(fields.role)+'</p>':'<p><strong>Topic:</strong> '+esc(fields.topic)+'</p>'}<p><strong>Name:</strong> ${esc(fields.name)}</p><p><strong>Email:</strong> ${esc(fields.email)}</p><p><strong>To:</strong> <a class="text-link" href="mailto:${email}">${email}</a></p><p><strong>Copy to:</strong> ${esc(fields.email)}</p><p><strong>Status:</strong> Not sent yet${reg?' · Not a confirmed ticket':''}</p></div><div class="modal-actions"><button class="btn btn-green" data-send-email>Open email draft</button><button class="btn btn-outline" data-download>Download enquiry</button></div><p id="modalStatus" class="modal-status" aria-live="polite"></p><p class="form-note">The website has not sent this enquiry automatically. Press Send in your email app to deliver it to both addresses. A separate automatic acknowledgement is not yet active.</p>`);
+ const reg=kind==='registration';
+ const purpose={Delegate:'Please share the next available dates, venue and delegate pass options.',Speaker:'Could you share the speaking opportunities, submission requirements and deadlines?',Sponsor:'Please send the sponsorship packages, audience profile and availability.',Exhibitor:'Please share the exhibition floor plan, booth options and pricing.'};
+ const topic=reg?fields.role+' enquiry | '+fields.event:fields.topic.trim().replace(/[\r\n]+/g,' ')
+ const team=reg||/event|summit|speaker|conference|sponsor|exhibit|forum|workshop/i.test(topic)?'Events':/talent|HR|payroll|recruit/i.test(topic)?'People':'Business'
+ const message=reg?'I am interested in '+fields.event+' as '+(fields.role==='Exhibitor'?'an ':'a ')+fields.role.toLowerCase()+'. '+purpose[fields.role]:fields.message.trim()
+ const signature=[fields.name.trim(),fields.company?.trim(),fields.country?.trim(),fields.email].filter(Boolean).join(' • ')
+ const body=['Dear Triple Tree Connect '+team+' Team,',message,'Kind regards,\r\n'+signature].filter(Boolean).join('\r\n\r\n')
+ requestData={subject:topic+' | '+(fields.company?.trim()||fields.name.trim()),body,copyTo:fields.email,filename:'Triple-Tree-Connect-Enquiry.txt'};
+ openModal(`<p class="eyebrow"><span></span>Review enquiry</p><h2 id="modalTitle">Ready to send?</h2><div class="confirmation"><p><b>To</b> · ${email}</p><p><b>Cc</b> · ${esc(fields.email)}</p><p><strong>${esc(requestData.subject)}</strong></p></div><div class="letter">${esc(body)}</div><p class="form-note">Open your draft and press Send in your email app. If the formatting changes, copy the message below and paste it into your draft.</p><div class="modal-actions"><button class="btn btn-green" data-send-email>Open email draft</button><button class="btn btn-outline" data-copy>Copy message</button><button class="btn btn-outline" data-download>Download</button></div><p id="modalStatus" aria-live="polite"></p>`);
 }
 document.addEventListener('click',e=>{
  const target=e.target.closest('button,a');if(!target)return;
  if(target.matches('[data-register]')){e.preventDefault();showRegistration(target.dataset.register);}
  else if(target.matches('[data-contact]')){e.preventDefault();showContact(target.dataset.contact);}
  else if(target.matches('[data-event]')){showEvent(target.dataset.event);}
- else if(target.matches('[data-policy]')){showPrivacy();}
+ else if(target.matches('[data-copy]')&&requestData){copyLetter(requestData.body)}
  else if(target.matches('[data-category]')){renderServices(target.dataset.category);}
  else if(target.matches('[data-step]')){setStep(Number(target.dataset.step));}
  else if(target.matches('[data-switch]')){renderServices(target.dataset.switch);}
@@ -146,3 +151,37 @@ if('IntersectionObserver'in window&&!reduceMotion.matches){const observer=new In
 if('IntersectionObserver'in window){const links=$$('#nav a[href^="#"]');const navObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle('active',link.hash==='#'+entry.target.id))}})},{rootMargin:'-18% 0px -60% 0px'});links.forEach(link=>{const section=$(link.hash);if(section)navObserver.observe(section)});}
 $('#year').textContent=new Date().getFullYear();renderServices(new URLSearchParams(location.search).get('category')||'events');setStep(0);
 $$('[data-format-filter]').forEach(button=>button.addEventListener('click',()=>{const format=button.dataset.formatFilter;$$('[data-format-filter]').forEach(b=>b.setAttribute('aria-pressed',b===button));$$('[data-format]').forEach(card=>{card.hidden=format!=='all'&&card.dataset.format!==format;if(!card.hidden)card.classList.add('visible')})}));
+
+const menus={
+ About:[['Our approach','about.html#journey']],
+ Events:[['Completed events','events.html#manila'],['Event formats','events.html#formats'],['Upcoming events','events.html#upcoming']],
+ Solutions:[['Conference management','solutions.html?category=events'],['AI, data & growth','solutions.html?category=growth'],['Recruitment & HR','solutions.html?category=people'],['All events','events.html']],
+
+
+};
+function closeGroups(){
+ nav.querySelectorAll('.navgroup button').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true})
+}
+for(const a of [...nav.children]){
+ const label=a.textContent.trim(),items=menus[label];if(!items)continue;
+ const group=document.createElement('div');group.className='navgroup';a.replaceWith(group);group.append(a)
+ group.insertAdjacentHTML('beforeend','<button aria-label="'+label+' menu" aria-controls="sub'+label+'" aria-expanded="false"></button><div hidden class="subnav" id="sub'+label+'">'+items.map(([name,url])=>'<a href="'+url+'">'+esc(name)+'</a>').join('')+'</div>')
+ const b=group.querySelector('button'),list=b.nextElementSibling
+ function expand(){closeGroups();b.setAttribute('aria-expanded','true');list.hidden=false}
+ b.onclick=e=>{e.stopPropagation();list.hidden||innerWidth>850?expand():closeGroups()}
+ group.onpointerenter=e=>{if(e.pointerType==='mouse'&&innerWidth>850)expand()}
+ group.onpointerleave=()=>{if(innerWidth>850&&!group.matches(':focus-within:has(:focus-visible)'))closeGroups()}
+ group.onfocusout=e=>{if(e.relatedTarget&&!group.contains(e.relatedTarget))closeGroups()}
+ group.onkeydown=e=>{if(e.key==='Escape'&&!list.hidden){e.stopPropagation();closeGroups();b.focus()}}
+}
+document.addEventListener('click',e=>{closeGroups();if(!e.target.closest('.site-header'))toggleMenu(false)})
+async function copyLetter(body){
+ const status=$('#modalStatus')
+ try{
+ if(window.ClipboardItem&&navigator.clipboard?.write){
+ const html='<div style="font:16px/1.6 Arial;color:#15372c">'+body.split(/\r?\n\r?\n/).map(t=>'<p>'+esc(t).replace(/\r?\n/g,'<br>')+'</p>').join('')+'</div>'
+ await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([body],{type:'text/plain'})})])
+ }else await navigator.clipboard.writeText(body)
+ status.textContent='Message copied.'
+ }catch{const r=document.createRange();r.selectNodeContents($('.letter'));getSelection().removeAllRanges();getSelection().addRange(r);status.textContent='Select Copy on your device to copy the highlighted message.'}
+}
