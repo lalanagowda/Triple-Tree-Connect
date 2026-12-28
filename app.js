@@ -82,6 +82,7 @@ function setStep(index){
 function openModal(html){
  if(!modal.open){lastFocused=document.activeElement;modalContent.innerHTML=html;modal.showModal();}
  else{modalContent.innerHTML=html;}
+ enableValidation(modalContent);
  requestAnimationFrame(()=>{const target=$('input,select,textarea',modalContent)||$('#modalTitle');if(target){if(target.tagName==='H2')target.tabIndex=-1;target.focus({preventScroll:true});}});
  document.body.style.overflow='hidden';
 }
@@ -134,7 +135,67 @@ document.addEventListener('click',e=>{
  else if(target.matches('[data-download]')&&requestData){const url=URL.createObjectURL(new Blob([requestData.body],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=requestData.filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$('#modalStatus').textContent='Your enquiry has been downloaded.';}
 });
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-document.addEventListener('submit',e=>{if(!e.target.matches('#registrationForm,#contactForm,#modalContactForm'))return;e.preventDefault();if(!e.target.reportValidity())return;const fields=Object.fromEntries(new FormData(e.target).entries());showConfirmation(e.target.id==='registrationForm'?'registration':'contact',fields);});
+const enquiryForms = '#registrationForm,#contactForm,#modalContactForm';
+const requiredMessages = {
+ name: 'Enter your full name.',
+ email: 'Enter your email address.',
+ country: 'Enter your country.',
+ event: 'Choose an event format.',
+ role: 'Choose how you would like to participate.',
+ message: 'Describe your enquiry.'
+};
+
+function validateField(field) {
+ const value = field.value.trim();
+ let message = '';
+ if (field.required && !value) {
+  message = requiredMessages[field.name] ||
+   (field.tagName === 'SELECT' ? 'Choose an enquiry topic.' : 'Enter an enquiry topic.');
+ } else if (field.validity.typeMismatch) {
+  message = 'Enter an email address such as name@example.com.';
+ } else if (!field.validity.valid) {
+  message = field.validationMessage;
+ }
+ const id = field.id + '-error';
+ let error = document.getElementById(id);
+ if (message) {
+  if (!error) {
+   error = document.createElement('span');
+   error.id = id;
+   error.className = 'field-error';
+   error.setAttribute('aria-live','polite');
+   field.after(error);
+  }
+  error.textContent = message;
+  field.setAttribute('aria-invalid','true');
+  field.setAttribute('aria-describedby',id);
+ } else if (error) {
+  error.remove();
+  field.removeAttribute('aria-invalid');
+  field.removeAttribute('aria-describedby');
+ }
+ return !message;
+}
+
+function enableValidation(root) {
+ $$(enquiryForms,root).forEach(form => { form.noValidate = true; });
+}
+enableValidation(document);
+document.addEventListener('input', e => {
+ if (e.target.matches('[aria-invalid="true"]') && e.target.form?.matches(enquiryForms)) validateField(e.target);
+});
+document.addEventListener('submit', e => {
+ const form = e.target;
+ if (!form.matches(enquiryForms)) return;
+ e.preventDefault();
+ const invalid = $$('input,select,textarea',form).filter(field => !validateField(field));
+ if (invalid.length) {
+  invalid[0].focus();
+  return;
+ }
+ const fields = Object.fromEntries(new FormData(form).entries());
+ showConfirmation(form.id === 'registrationForm' ? 'registration' : 'contact', fields);
+});
 $('#prevStep')?.addEventListener('click',()=>setStep(activeStep-1));
 $('#nextStep')?.addEventListener('click',()=>setStep(activeStep+1));
 function tabKeys(e,selector,callback){let tabs=$$(selector);let index=tabs.indexOf(e.target);if(index<0)return;let next=index;if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(index+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(index-1+tabs.length)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();callback(tabs[next]);tabs[next].focus();}
@@ -154,7 +215,7 @@ $$('[data-format-filter]').forEach(button=>button.addEventListener('click',()=>{
 
 const menus={
  About:[['Our approach','about.html#journey']],
- Events:[['Completed events','events.html#manila'],['Event formats','events.html#formats'],['Upcoming events','events.html#upcoming']],
+ Events:[['Completed events','events.html#manila'],['Event formats','events.html#formats'],['Upcoming events','events.html#upcoming'],['Participate','events.html#participate']],
  Solutions:[['Conference management','solutions.html?category=events'],['AI, data & growth','solutions.html?category=growth'],['Recruitment & HR','solutions.html?category=people'],['All events','events.html']],
 
 
@@ -185,3 +246,18 @@ async function copyLetter(body){
  status.textContent='Message copied.'
  }catch{const r=document.createRange();r.selectNodeContents($('.letter'));getSelection().removeAllRanges();getSelection().addRange(r);status.textContent='Select Copy on your device to copy the highlighted message.'}
 }
+
+function filterEditions(status){
+ document.querySelectorAll('.edition-controls button').forEach(button=>button.setAttribute('aria-pressed',String(button.textContent===status)));
+ document.querySelectorAll('.edition').forEach(card=>card.hidden=status!=='All events' && card.dataset.status!==status);
+}
+document.querySelectorAll('.edition-controls button').forEach(button=>button.addEventListener('click',()=>filterEditions(button.textContent)));
+function syncEditionLink(){
+ if(['#manila','#upcoming','#johannesburg'].includes(location.hash)){
+ filterEditions('All events');
+ document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+ }
+}
+window.addEventListener('hashchange',syncEditionLink);
+syncEditionLink();
+document.querySelectorAll('a[href="events.html#upcoming"],a[href="events.html#manila"]').forEach(link=>link.addEventListener('click',()=>filterEditions('All events')));
