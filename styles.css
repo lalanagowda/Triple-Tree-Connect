@@ -145,7 +145,7 @@ img[src$="contact-boardroom.jpg"] { filter:saturate(.84); }
 .footer-grid>div:last-child{padding-right:34px}
 }
 
-.edition-heading,.edition-controls,.edition-details a{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.edition-heading,.edition-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .editions.section{padding-top:clamp(32px,3.5vw,56px)}
 .edition-heading{margin-bottom:24px;gap:16px}
 .edition-heading .eyebrow{color:var(--forest);margin:0 0 8px}
@@ -163,9 +163,9 @@ img[src$="contact-boardroom.jpg"] { filter:saturate(.84); }
 .edition-details{padding:24px clamp(20px,3vw,34px) 30px;display:flex;flex-direction:column;flex:1}
 .edition-details time{color:#ffdf9e;margin:0}
 .edition-details h3{font:650 clamp(21px,2vw,29px)/1.25 var(--font);color:white;margin:12px 0}
-.edition-details p{color:#d5e6df;font-size:16px;margin:0 0 24px}
-.edition-details a{margin-top:auto;border:1px solid #92baa9;padding:12px 18px;border-radius:10px;font-weight:600;color:white}
-.edition-details a:hover{background:#f5f8f5;color:var(--forest)}
+.edition-details p{color:#d5e6df;font-size:16px;margin:0}
+
+
 @media(max-width:760px){.edition-grid{grid-template-columns:1fr}.edition-controls button{padding:10px;font-size:13px}}
 .interest{background:#f5f8f5;padding:clamp(24px,5vw,76px) 0}
 .interest-layout{display:grid;grid-template-columns:2fr 3fr;gap:3vw;align-items:start}
@@ -196,3 +196,10 @@ img[src$="contact-boardroom.jpg"] { filter:saturate(.84); }
 }
 @media(max-width:920px){.interest-layout{grid-template-columns:minmax(0,1fr)}.interest aside{position:static;min-height:0;gap:55px}}
 @media(max-width:600px){.interest-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:761px){#servicesPanel[aria-labelledby="service-people"] .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.edition-grid:not(:has(.edition:not([hidden])))::after{content:"No events in this view. Choose All events to see the calendar.";grid-column:1/-1;padding:30px;background:var(--pale);color:var(--forest)}
+.edition[data-status=Live] .edition-photo span{background:#94f0bb}
+
+.edition:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.edition:hover{box-shadow:0 12px 28px #04291e29}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.edition{transition:transform .25s,box-shadow .25s}.edition:hover{transform:translateY(-4px)}}

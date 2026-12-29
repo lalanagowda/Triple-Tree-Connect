@@ -1,5 +1,5 @@
 'use strict';
-const email='nithin@triple-tree.in';
+const email='info@tripletree.in';
 const services={
  events:[
  ['◈','Conference & Summit Management','End-to-end research, programme development, planning and coordination for corporate and industry conferences.'],
@@ -25,20 +25,14 @@ const services={
  ['✳','Customer Insights & Analytics','Audience research and performance insights to help your teams evaluate outreach, refine strategy and identify opportunities.']
  ],
  people:[
- ['◎','Talent Acquisition','End-to-end recruitment support, from role definition and candidate sourcing to screening and interview coordination.'],
- ['◈','Executive Search','Targeted search and assessment support for senior leaders, specialist roles and key positions.'],
- ['▦','HR Solutions','Practical support for human resource processes, policy documentation, onboarding and workforce operations.'],
- ['▤','Payroll Management','Payroll administration support and coordination of employee benefits and applicable statutory processes, tailored to business requirements.'],
- ['✳','HR Training & Development','Customised workshops, leadership development, interpersonal skills and HR knowledge-sharing programmes.'],
- ['◇','Workforce Planning & Staffing','Talent pipeline development, workforce planning and staffing support designed around organisational needs.'],
- ['✓','Employee Lifecycle Support','Structured onboarding, employee engagement, performance process support and offboarding coordination.'],
- ['⚙','HR Process Consulting','Review people operations and workflows, identify improvement opportunities and streamline HR administration.']
+ ['◎','Recruitment','We help you define the role, find suitable candidates and coordinate interviews with your team.'],
+ ['▤','Payroll','We help your team organise monthly payroll inputs, check changes and prepare for each pay cycle.']
  ]
 };
 const serviceFeatures={
  events:{image:'solution-event-tech.jpg',alt:'Illustrative digital event design and venue floorplan software',heading:'Better events through better systems.',description:'Explore how digital floor plans, delegate registration, scheduling and operational coordination can work together to shape a more organised event experience.'},
  growth:{image:'solution-ai-workflow.jpg',alt:'Illustrative AI-assisted digital workflow and analytics interface',heading:'Smarter workflows. Better decisions.',description:'Discuss AI-enabled automation, data organisation and business research tools that can help your team work with greater clarity and efficiency.'},
- people:{image:'solution-hr-system.jpg',alt:'Illustrative recruitment pipeline and workforce management interface',heading:'A more connected approach to HR.',description:'Explore human-led recruitment and practical HR systems that support talent pipelines, onboarding, employee operations and people administration.'}
+ people:{image:'solution-hr-system.jpg',alt:'Illustrative recruitment pipeline and workforce management interface',heading:'HR consultancy',description:'Work with us on a single hire or get ongoing support with payroll. We can fit into the processes your team already uses.'}
 };
 const stages=[
  {label:'Discover',title:'Start with the purpose.',description:'We understand your objectives, target audiences, industry landscape and the outcomes you want to create.',bullets:['Audience & market research','Objectives and concept strategy','Format, programme and positioning'],image:'strategy-planning.jpg',alt:'Event planning documents and architectural venue layouts'},
@@ -98,7 +92,7 @@ function showRegistration(preset=''){
  <form class="modal-form" id="registrationForm"><div class="field full"><label for="eventType">Event format</label><select id="eventType" name="event" required><option value="">Choose an event format</option>${options}<option>Other / recommend a programme</option></select></div><div class="field"><label for="fullName">Full name</label><input id="fullName" name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></div><div class="field"><label for="regEmail">Work email</label><input id="regEmail" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="name@company.com"></div><div class="field"><label for="company">Organisation</label><input id="company" name="company" autocomplete="organization" maxlength="120" placeholder="Company name"></div><div class="field"><label for="country">Country</label><input id="country" name="country" autocomplete="country-name" maxlength="80" placeholder="Country" required></div><div class="field full"><label for="role">Participation type</label><select id="role" name="role" required><option>Delegate</option><option>Speaker</option><option>Sponsor</option><option>Exhibitor</option></select></div><p class="form-note full">This enquiry does not reserve a place.</p><button class="btn btn-green full" type="submit">Review enquiry</button></form>`);
 }
 function showContact(topic='Business enquiry'){
- openModal(`<p class="eyebrow"><span></span> Let's connect</p><h2 id="modalTitle">Tell us about your project.</h2><p>Share a few details to prepare an enquiry to nithin@triple-tree.in, with a copy to you.</p><form class="modal-form" id="modalContactForm">
+ openModal(`<p class="eyebrow"><span></span> Let's connect</p><h2 id="modalTitle">Tell us about your project.</h2><p>Share a few details to prepare an enquiry to info@tripletree.in, with a copy to you.</p><form class="modal-form" id="modalContactForm">
  <div class="field"><label for="modalConName">Full name</label><input id="modalConName" name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></div><div class="field"><label for="modalConEmail">Email</label><input id="modalConEmail" name="email" autocomplete="email" type="email" required placeholder="name@company.com"></div><div class="field full"><label for="modalConTopic">I'm interested in</label><input id="modalConTopic" name="topic" required maxlength="150" value="${esc(topic)}"></div><div class="field full"><label for="modalMessage">How can we help?</label><textarea id="modalMessage" name="message" required maxlength="1800" placeholder="Tell us about your goals, timeline or requirements"></textarea></div><p class="form-note full">Review your message before sending it from your email app.</p><button class="btn btn-green full" type="submit">Review enquiry</button></form>`);
 }
 
@@ -216,7 +210,7 @@ $$('[data-format-filter]').forEach(button=>button.addEventListener('click',()=>{
 const menus={
  About:[['Our approach','about.html#journey']],
  Events:[['Completed events','events.html#manila'],['Event formats','events.html#formats'],['Upcoming events','events.html#upcoming'],['Participate','events.html#participate']],
- Solutions:[['Conference management','solutions.html?category=events'],['AI, data & growth','solutions.html?category=growth'],['Recruitment & HR','solutions.html?category=people'],['All events','events.html']],
+ Solutions:[['Conference management','solutions.html?category=events'],['AI, data & growth','solutions.html?category=growth'],['HR consultancy','solutions.html?category=people#servicesPanel'],['All events','events.html']],
 
 
 };
@@ -261,3 +255,26 @@ function syncEditionLink(){
 window.addEventListener('hashchange',syncEditionLink);
 syncEditionLink();
 document.querySelectorAll('a[href="events.html#upcoming"],a[href="events.html#manila"]').forEach(link=>link.addEventListener('click',()=>filterEditions('All events')));
+if(document.querySelector('.edition-grid')&&window.summitLinks){
+ const grid=document.querySelector('.edition-grid')
+ function updateCalendar(){
+ const now=Date.now(),cards=[...grid.querySelectorAll('.edition')]
+ let changed=false
+ for(const card of cards){
+ const item=window.summitLinks[card.id]
+ const state=now>=Date.parse(item.end)?'Completed':now>=Date.parse(item.start)?'Live':'Upcoming'
+ if(card.dataset.status!==state){changed=true;card.dataset.status=state;card.querySelector('.edition-photo span').textContent=state}
+ if(card.getAttribute('href')!==item.url)card.href=item.url
+ }
+ if(changed||!grid.dataset.sorted){
+ grid.dataset.sorted='true'
+ const rank={Live:0,Upcoming:1,Completed:2}
+ cards.sort((a,b)=>rank[a.dataset.status]-rank[b.dataset.status]||(Date.parse(window.summitLinks[a.id].start)-Date.parse(window.summitLinks[b.id].start))*(a.dataset.status==='Completed'?-1:1))
+ grid.append(...cards)
+ }
+ filterEditions(document.querySelector('.edition-controls [aria-pressed=true]').textContent)
+ }
+ updateCalendar()
+ setInterval(updateCalendar,1000)
+ document.addEventListener('visibilitychange',updateCalendar)
+}
